@@ -1,0 +1,173 @@
+.insurance-intro {
+  --ia-size: 520px;
+  --ia-duration: 5.4s;
+  --ia-iterations: 1;
+
+  --ia-circle-scale: 0.66;
+  --ia-contour-scale: 1.4;
+  --ia-main-scale: 0.48;
+
+  --ia-contour-delay: 2.43s;
+  --ia-main-delay: 2.97s;
+  --ia-piece-dur: 2.97s;
+
+  --ia-ring-radius: 0.74;
+  --ia-ring-icon-scale: 0.19;
+  --ia-ring-stagger: 0.16s;
+
+  position: relative;
+  width: var(--ia-size);
+  height: var(--ia-size);
+  overflow: visible;
+
+  * { backface-visibility: hidden; transform-style: preserve-3d; }
+
+  &__circle,
+  &__contour,
+  &__main {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform-origin: center center;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+    user-select: none;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  &__contour { z-index: 1; }
+  &__circle  { z-index: 2; }
+  &__main    { z-index: 3; }
+  &__ring    { z-index: 4; position: absolute; inset: 0; }
+
+  &__circle {
+    width: calc(var(--ia-size) * var(--ia-circle-scale));
+    height: calc(var(--ia-size) * var(--ia-circle-scale));
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    animation: ia-dot-to-circle var(--ia-duration) cubic-bezier(.2,.8,.2,1)
+      0s var(--ia-iterations) forwards;
+  }
+
+  &__contour {
+    width: calc(var(--ia-size) * var(--ia-contour-scale));
+    height: calc(var(--ia-size) * var(--ia-contour-scale));
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    filter: blur(6px);
+    animation: ia-reveal-contour var(--ia-piece-dur) cubic-bezier(.2,.8,.2,1)
+      var(--ia-contour-delay) var(--ia-iterations) forwards;
+  }
+
+  &__main {
+  width: calc(var(--ia-size) * var(--ia-main-scale));
+  height: auto;
+
+  transform:
+    translate(-50%, -50%)
+    translate(var(--ia-main-ox, 0px), var(--ia-main-oy, 0px))
+    scale(0.7);
+  opacity: 0;
+
+  animation: ia-pop-in-main var(--ia-piece-dur) cubic-bezier(.2,.8,.2,1)
+    var(--ia-main-delay) var(--ia-iterations) forwards;
+  }
+
+  &__ringItemXY,
+  &__ringItem {
+    position: absolute;
+    width: calc(var(--ia-size) * var(--ia-icon-scale, var(--ia-ring-icon-scale)));
+    height: auto;
+    transform-origin: center center;
+    opacity: 0;
+  }
+
+  &__ringItemXY {
+    transform: translate(-50%, -50%) scale(0.7);
+    animation: ia-pop-in var(--ia-piece-dur) cubic-bezier(.2,.8,.2,1)
+      var(--ia-delay) var(--ia-iterations) forwards;
+  }
+
+  &__ringItem {
+    left: 50%; top: 50%;
+
+    --_r: calc(var(--ia-size) * (var(--ia-radius, var(--ia-ring-radius))));
+    --_t: var(--ia-nudge-t, 0px);
+    --_rr: var(--ia-nudge-r, 0px);
+
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--ia-angle))
+      translate(var(--_r))
+      translate(var(--_t), var(--_rr))
+      rotate(calc(-1 * var(--ia-angle)))
+      scale(0.7);
+
+    animation: ia-pop-in var(--ia-piece-dur) cubic-bezier(.2,.8,.2,1)
+      var(--ia-delay) var(--ia-iterations) forwards;
+  }
+}
+
+@keyframes ia-dot-to-circle {
+  0%   { transform: translate(-50%, -50%) scale(0.02); opacity: 0; }
+  12%  { transform: translate(-50%, -50%) scale(0.18); opacity: 1; }
+  42%  { transform: translate(-50%, -50%) scale(1.00); }
+  55%  { transform: translate(-50%, -50%) scale(1.08); }
+  70%  { transform: translate(-50%, -50%) scale(0.99); }
+  100% { transform: translate(-50%, -50%) scale(1.00); opacity: 1; }
+}
+@keyframes ia-reveal-contour {
+  0%   { transform: translate(-50%, -50%) scale(0.60); opacity: 0; filter: blur(6px); }
+  25%  { opacity: 1; }
+  55%  { transform: translate(-50%, -50%) scale(1.05); }
+  75%  { transform: translate(-50%, -50%) scale(0.98); filter: blur(1.5px); }
+  100% { transform: translate(-50%, -50%) scale(1.00); opacity: 1; filter: blur(0); }
+}
+@keyframes ia-pop-in {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  60%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  80%  { transform: translate(-50%, -50%) scale(0.98); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.00); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insurance-intro__contour,
+  .insurance-intro__circle,
+  .insurance-intro__main,
+  .insurance-intro__ringItem,
+  .insurance-intro__ringItemXY {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+}
+
+@keyframes ia-pop-in-main {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--ia-main-ox, 0px), var(--ia-main-oy, 0px))
+      scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--ia-main-ox, 0px), var(--ia-main-oy, 0px))
+      scale(1.06);
+  }
+  80% {
+    transform:
+      translate(-50%, -50%)
+      translate(var(--ia-main-ox, 0px), var(--ia-main-oy, 0px))
+      scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--ia-main-ox, 0px), var(--ia-main-oy, 0px))
+      scale(1);
+  }
+}
