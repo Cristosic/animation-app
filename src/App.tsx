@@ -22,12 +22,12 @@ export default function App() {
     >
       <InsuranceIntro
         size={568}
-        duration={5.4}
+        duration={4.4}
         mainSrc={main}
         circlePx={284}
         contourPx={568}
         mainPx={233}
-        ringIconWidthsPx={[161, 150, 206, 184, 150, 176]}
+        ringIconWidthsPx={[206, 184, 150, 176, 161, 150]}
         ringSources={[c, d, e, f, a, b]}
         ringPositions={[
           { x: 51, y: 7 },
